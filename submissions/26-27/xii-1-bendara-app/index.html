@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pencatatan Kas Kelas — XII-1</title>
+  <meta name="description" content="Aplikasi pencatatan kas kelas XII-1 transparan dengan QRIS kelas, ceklist validasi bendahara, daftar siswa, dan buku kas pemasukan serta pengeluaran." />
+  <meta property="og:title" content="Pencatatan Kas Kelas — XII-1" />
+  <meta property="og:description" content="Sistem pembayaran QRIS, validasi bendahara, dan transparansi kas kelas XII-1." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="brandBtn" aria-label="Kembali ke Ringkasan">
+        <svg class="pixel-icon brand-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="4" y="1" width="8" height="2" fill="#182032" />
+          <rect x="2" y="3" width="2" height="2" fill="#182032" />
+          <rect x="12" y="3" width="2" height="2" fill="#182032" />
+          <rect x="1" y="5" width="2" height="6" fill="#182032" />
+          <rect x="13" y="5" width="2" height="6" fill="#182032" />
+          <rect x="2" y="11" width="2" height="2" fill="#182032" />
+          <rect x="12" y="11" width="2" height="2" fill="#182032" />
+          <rect x="4" y="13" width="8" height="2" fill="#182032" />
+          <rect x="4" y="3" width="8" height="10" fill="#0071E3" />
+          <rect x="3" y="5" width="10" height="6" fill="#0071E3" />
+          <rect x="5" y="4" width="6" height="8" fill="#5ca8ff" />
+          <rect x="7" y="5" width="2" height="6" fill="#ffffff" />
+          <rect x="6" y="6" width="1" height="2" fill="#ffffff" />
+          <rect x="9" y="8" width="1" height="2" fill="#ffffff" />
+        </svg>
+        <span class="brand-text" id="brandText">Kas XII-1</span>
+      </button>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button type="button" class="nav-tab is-active" data-tab="ringkasan">Ringkasan</button>
+        <button type="button" class="nav-tab" data-tab="siswa">Siswa</button>
+        <button type="button" class="nav-tab" data-tab="qris">QRIS</button>
+        <button type="button" class="nav-tab" data-tab="buku-kas">Buku Kas</button>
+      </nav>
+
+      <button type="button" class="btn btn-role" id="roleToggleBtn">
+        Mode Bendahara
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Active Bendahara banner -->
+    <div class="role-banner" id="bendaharaBanner" hidden>
+      <div class="role-banner-copy">
+        <span class="pixel-tag tag-blue">BENDAHARA</span>
+        <span id="bendaharaBannerText">Akses validasi, ceklist siswa, buku kas, dan pengaturan aktif.</span>
+      </div>
+      <div class="role-banner-actions">
+        <button type="button" class="btn btn-small" id="openSettingsBtn">Pengaturan</button>
+        <button type="button" class="btn btn-small btn-danger-outline" id="logoutRoleBtn">Keluar</button>
+      </div>
+    </div>
+
+    <!-- KPI / Balance Hero Strip -->
+    <section class="hero-strip" aria-label="Ringkasan saldo kas kelas">
+      <div class="hero-main">
+        <p class="hero-meta" id="heroMeta">Kelas XII-1 · Angkatan 26/27 · Iuran Rp 10.000/minggu</p>
+        <h1 class="hero-balance tabular" id="totalBalance">Rp 0</h1>
+        <p class="hero-subtitle" id="heroSubtitle">Saldo kas kelas tersedia saat ini</p>
+      </div>
+      <div class="hero-cta">
+        <button type="button" class="btn btn-primary" id="heroPrimaryBtn">
+          Bayar &amp; Konfirmasi
+        </button>
+        <button type="button" class="btn" id="heroSecondaryBtn" hidden>
+          Tinjau Antrean (<span id="heroPendingCount">0</span>)
+        </button>
+      </div>
+    </section>
+
+    <section class="kpi-row" aria-label="Statistik kas">
+      <div class="kpi-cell">
+        <span class="kpi-label">Total Pemasukan</span>
+        <strong class="kpi-value text-in tabular" id="kpiIncome">Rp 0</strong>
+        <span class="kpi-note" id="kpiIncomeCount">0 transaksi</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Total Pengeluaran</span>
+        <strong class="kpi-value text-out tabular" id="kpiExpense">Rp 0</strong>
+        <span class="kpi-note" id="kpiExpenseCount">0 transaksi</span>
+      </div>
+      <div class="kpi-cell">
+        <span class="kpi-label">Status Minggu Ini</span>
+        <strong class="kpi-value tabular" id="kpiWeekPaid">0/0 Lunas</strong>
+        <span class="kpi-note" id="kpiWeekPending">0 menunggu validasi</span>
+      </div>
+    </section>
+
+    <!-- TAB 1: RINGKASAN -->
+    <section class="tab-panel is-active" id="panel-ringkasan" data-panel="ringkasan">
+      <!-- Pending Queue (prominent in Bendahara mode) -->
+      <div class="panel-box queue-box" id="queueSection" hidden>
+        <div class="box-header">
+          <div>
+            <h2>Antrean Validasi Pembayaran</h2>
+            <p class="box-desc">Konfirmasi siswa yang belum diverifikasi bendahara.</p>
+          </div>
+          <span class="pixel-tag tag-warn tabular" id="queueCountTag">0 Menunggu</span>
+        </div>
+        <div id="queueList" class="queue-list"></div>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel-box">
+          <div class="box-header">
+            <div>
+              <h2>Transaksi Terbaru</h2>
+              <p class="box-desc">Pemasukan dan pengeluaran kas kelas terkini.</p>
+            </div>
+            <div class="box-actions">
+              <button type="button" class="btn btn-small" id="ringkasanAddTxBtn" hidden>+ Catat</button>
+              <button type="button" class="btn-link" data-goto="buku-kas">Lihat semua</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="pixel-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Keterangan</th>
+                  <th>Jenis</th>
+                  <th class="text-right">Nominal</th>
+                </tr>
+              </thead>
+              <tbody id="recentTxBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-box qris-side-box">
+          <div class="box-header">
+            <div>
+              <h2>QRIS Kelas</h2>
+              <p class="box-desc">Scan untuk bayar kas tanpa ribet.</p>
+            </div>
+          </div>
+          <div class="mini-qris-wrap">
+            <div class="mini-qris-frame" id="miniQrisPreview" aria-label="Pratinjau QRIS kelas"></div>
+            <div class="mini-qris-info">
+              <strong id="miniMerchant">KAS KELAS XII-1</strong>
+              <span class="muted" id="miniNmid">NMID: ID102600001201</span>
+              <span class="mini-amount tabular" id="miniAmount">Rp 10.000 / minggu</span>
+            </div>
+          </div>
+          <div class="stack-actions">
+            <button type="button" class="btn btn-primary btn-block" data-goto="qris">Buka QRIS &amp; Form Konfirmasi</button>
+            <div class="pending-notice" id="studentPendingNotice"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="box-header">
+          <div>
+            <h2>Rekap Pembayaran Mingguan</h2>
+            <p class="box-desc">Progres siswa lunas untuk periode <span id="chartPeriodLabel">Maret 2026</span>.</p>
+          </div>
+          <div class="legend-inline">
+            <span class="legend-item"><span class="legend-swatch swatch-blue"></span>Lunas</span>
+            <span class="legend-item"><span class="legend-swatch swatch-warn"></span>Menunggu</span>
+            <span class="legend-item"><span class="legend-swatch swatch-muted"></span>Belum</span>
+          </div>
+        </div>
+        <div class="pixel-chart" id="weeklyChart" aria-label="Grafik pembayaran mingguan"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DAFTAR SISWA -->
+    <section class="tab-panel" id="panel-siswa" data-panel="siswa">
+      <div class="panel-box">
+        <div class="box-header">
+          <div>
+            <h2>Daftar Siswa &amp; Ceklist Kas</h2>
+            <p class="box-desc" id="siswaDesc">Pantau status pembayaran per minggu. Klik "Bayar" untuk konfirmasi kas.</p>
+          </div>
+          <div class="box-actions">
+            <button type="button" class="btn btn-small" id="addStudentBtn" hidden>+ Tambah Siswa</button>
+            <button type="button" class="btn btn-small" id="exportStudentsBtn">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="studentSearch" class="pixel-input search-input" placeholder="Cari nama atau no. absen..." aria-label="Cari siswa" />
+          <div class="segmented" role="group" aria-label="Filter status siswa">
+            <button type="button" class="seg-btn is-active" data-sfilter="all">Semua</button>
+            <button type="button" class="seg-btn" data-sfilter="lunas">Lunas</button>
+            <button type="button" class="seg-btn" data-sfilter="menunggu">Menunggu</button>
+            <button type="button" class="seg-btn" data-sfilter="belum">Belum</button>
+          </div>
+        </div>
+
+        <div class="legend-bar">
+          <span class="legend-item"><span class="check-cell is-paid legend-cell">✓</span> Lunas</span>
+          <span class="legend-item"><span class="check-cell is-pending legend-cell">?</span> Menunggu Validasi</span>
+          <span class="legend-item"><span class="check-cell is-unpaid legend-cell">–</span> Belum Bayar</span>
+          <span class="legend-hint" id="studentModeHint"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="pixel-table student-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Siswa</th>
+                <th class="text-center">M1</th>
+                <th class="text-center">M2</th>
+                <th class="text-center">M3</th>
+                <th class="text-center">M4</th>
+                <th class="text-right">Terbayar</th>
+                <th>Catatan</th>
+                <th class="text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QRIS & KONFIRMASI -->
+    <section class="tab-panel" id="panel-qris" data-panel="qris">
+      <div class="split-grid qris-split">
+        <div class="panel-box qris-card-box">
+          <div class="qris-poster" id="qrisPoster">
+            <div class="qris-poster-head">
+              <span class="qris-brand-badge">QRIS</span>
+              <span class="qris-head-sub">Pembayaran Kas Kelas</span>
+            </div>
+            <div class="qris-merchant-name" id="qrisMerchantName">KAS KELAS XII-1</div>
+            <div class="qris-nmid" id="qrisNmidText">NMID: ID102600001201</div>
+            <div class="qris-code-box" id="qrisCodeContainer"></div>
+            <div class="qris-amount-box">
+              <span>Nominal per minggu</span>
+              <strong class="tabular" id="qrisAmountText">Rp 10.000</strong>
+            </div>
+            <p class="qris-note" id="qrisNoteText">Simpan bukti transfer lalu isi form konfirmasi agar bendahara segera memvalidasi.</p>
+          </div>
+          <div class="qris-actions">
+            <button type="button" class="btn btn-primary" id="downloadQrisBtn">Unduh QRIS (.png)</button>
+            <button type="button" class="btn" id="copyNmidBtn">Salin NMID</button>
+            <button type="button" class="btn" id="editQrisBtn" hidden>Edit / Unggah QRIS</button>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="box-header">
+            <div>
+              <h2>Form Konfirmasi Pembayaran</h2>
+              <p class="box-desc">Isi data setelah membayar via QRIS atau tunai ke bendahara.</p>
+            </div>
+          </div>
+
+          <form id="confirmPaymentForm" class="pixel-form" novalidate>
+            <div class="form-group">
+              <label for="payStudent">Nama Siswa</label>
+              <select id="payStudent" class="pixel-input" required></select>
+            </div>
+
+            <div class="form-group">
+              <label>Pilih Minggu Pembayaran (<span id="formPeriodLabel">Maret 2026</span>)</label>
+              <div class="week-picker" id="payWeeksPicker">
+                <label class="week-chip"><input type="checkbox" name="payWeeks" value="0" /> M1</label>
+                <label class="week-chip"><input type="checkbox" name="payWeeks" value="1" /> M2</label>
+                <label class="week-chip"><input type="checkbox" name="payWeeks" value="2" /> M3</label>
+                <label class="week-chip"><input type="checkbox" name="payWeeks" value="3" /> M4</label>
+              </div>
+              <small class="form-help" id="payWeeksHint">Pilih minggu yang ingin dibayarkan.</small>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="payAmount">Nominal (Rp)</label>
+                <input type="number" id="payAmount" class="pixel-input tabular" min="1000" step="500" placeholder="10000" required />
+              </div>
+              <div class="form-group">
+                <label for="payMethod">Metode</label>
+                <select id="payMethod" class="pixel-input">
+                  <option value="QRIS">QRIS</option>
+                  <option value="Tunai">Tunai</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="payRef">Catatan / No. Referensi (Opsional)</label>
+              <input type="text" id="payRef" class="pixel-input" maxlength="80" placeholder="Contoh: Transfer DANA jam 10:15" />
+            </div>
+
+            <p class="form-error" id="payFormError" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-block">Kirim Konfirmasi Pembayaran</button>
+          </form>
+
+          <div class="submission-history">
+            <h3>Riwayat Pengajuan Terbaru</h3>
+            <div id="submissionHistoryList" class="submission-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BUKU KAS -->
+    <section class="tab-panel" id="panel-buku-kas" data-panel="buku-kas">
+      <div class="panel-box">
+        <div class="box-header">
+          <div>
+            <h2>Buku Kas Pemasukan &amp; Pengeluaran</h2>
+            <p class="box-desc">Seluruh arus kas kelas tercatat transparan dan dapat diekspor.</p>
+          </div>
+          <div class="box-actions">
+            <button type="button" class="btn btn-small btn-in" id="addIncomeBtn" hidden>+ Pemasukan</button>
+            <button type="button" class="btn btn-small btn-out" id="addExpenseBtn" hidden>+ Pengeluaran</button>
+            <button type="button" class="btn btn-small" id="exportLedgerBtn">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="ledger-summary">
+          <div class="ledger-sum-item">
+            <span>Total Pemasukan</span>
+            <strong class="text-in tabular" id="ledgerIncome">Rp 0</strong>
+          </div>
+          <div class="ledger-sum-item">
+            <span>Total Pengeluaran</span>
+            <strong class="text-out tabular" id="ledgerExpense">Rp 0</strong>
+          </div>
+          <div class="ledger-sum-item">
+            <span>Saldo Akhir</span>
+            <strong class="tabular" id="ledgerBalance">Rp 0</strong>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" id="ledgerSearch" class="pixel-input search-input" placeholder="Cari keterangan atau kategori..." aria-label="Cari transaksi" />
+          <div class="segmented" role="group" aria-label="Filter jenis transaksi">
+            <button type="button" class="seg-btn is-active" data-tfilter="all">Semua</button>
+            <button type="button" class="seg-btn" data-tfilter="in">Pemasukan</button>
+            <button type="button" class="seg-btn" data-tfilter="out">Pengeluaran</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="pixel-table ledger-table">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Jenis</th>
+                <th>Kategori</th>
+                <th>Keterangan</th>
+                <th>Sumber</th>
+                <th class="text-right">Nominal</th>
+                <th class="text-right col-tx-action" hidden>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    Karya Kelompok 1 • Kelas XII-1 • Portal Showcase
+  </footer>
+
+  <!-- MODAL: PIN BENDAHARA -->
+  <div class="modal-backdrop" id="pinModal" hidden role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h2 id="pinModalTitle">Masuk Mode Bendahara</h2>
+        <button type="button" class="modal-close" data-close="pinModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="pinForm" class="pixel-form" novalidate>
+        <p class="box-desc">Masukkan PIN bendahara untuk memvalidasi pembayaran siswa, mengedit ceklist, dan mencatat kas.</p>
+        <div class="form-group">
+          <label for="pinInput">PIN Bendahara</label>
+          <input type="password" id="pinInput" class="pixel-input tabular" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" required />
+        </div>
+        <p class="form-help">PIN bawaan untuk demo pengujian: <strong>1234</strong></p>
+        <p class="form-error" id="pinError" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close="pinModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH TRANSAKSI -->
+  <div class="modal-backdrop" id="txModal" hidden role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="txModalTitle">Catat Transaksi Kas</h2>
+        <button type="button" class="modal-close" data-close="txModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="txForm" class="pixel-form" novalidate>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="txType">Jenis</label>
+            <select id="txType" class="pixel-input">
+              <option value="in">Pemasukan</option>
+              <option value="out">Pengeluaran</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="txDate">Tanggal</label>
+            <input type="date" id="txDate" class="pixel-input" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="txCategory">Kategori</label>
+            <input type="text" id="txCategory" class="pixel-input" list="txCategoryList" maxlength="32" placeholder="Iuran / Perlengkapan" required />
+            <datalist id="txCategoryList">
+              <option value="Iuran Kas"></option>
+              <option value="Perlengkapan Kelas"></option>
+              <option value="Fotokopi & Tugas"></option>
+              <option value="Kebersihan"></option>
+              <option value="Kegiatan Kelas"></option>
+              <option value="Donasi / Sponsor"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label for="txAmount">Nominal (Rp)</label>
+            <input type="number" id="txAmount" class="pixel-input tabular" min="500" step="500" placeholder="25000" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="txDesc">Keterangan</label>
+          <input type="text" id="txDesc" class="pixel-input" maxlength="100" placeholder="Contoh: Beli spidol papan tulis 3 buah" required />
+        </div>
+        <p class="form-error" id="txError" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close="txModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH SISWA -->
+  <div class="modal-backdrop" id="studentModal" hidden role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h2 id="studentModalTitle">Tambah Siswa</h2>
+        <button type="button" class="modal-close" data-close="studentModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="studentForm" class="pixel-form" novalidate>
+        <div class="form-group">
+          <label for="stuAbsen">No. Absen</label>
+          <input type="number" id="stuAbsen" class="pixel-input tabular" min="1" max="99" required />
+        </div>
+        <div class="form-group">
+          <label for="stuName">Nama Lengkap</label>
+          <input type="text" id="stuName" class="pixel-input" maxlength="60" placeholder="Nama siswa" required />
+        </div>
+        <div class="form-group">
+          <label for="stuNote">Catatan (Opsional)</label>
+          <input type="text" id="stuNote" class="pixel-input" maxlength="60" placeholder="Misal: Keterangan khusus" />
+        </div>
+        <p class="form-error" id="studentError" hidden></p>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close="studentModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Tambah</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT CATATAN SISWA -->
+  <div class="modal-backdrop" id="noteModal" hidden role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h2 id="noteModalTitle">Edit Catatan Siswa</h2>
+        <button type="button" class="modal-close" data-close="noteModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="noteForm" class="pixel-form" novalidate>
+        <p class="box-desc" id="noteStudentLabel"></p>
+        <div class="form-group">
+          <label for="noteInput">Catatan</label>
+          <input type="text" id="noteInput" class="pixel-input" maxlength="80" placeholder="Tulis catatan pembayaran..." />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close="noteModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PENGATURAN KELAS & QRIS -->
+  <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="settingsModalTitle">Pengaturan Kelas &amp; QRIS</h2>
+        <button type="button" class="modal-close" data-close="settingsModal" aria-label="Tutup">×</button>
+      </div>
+      <form id="settingsForm" class="pixel-form" novalidate>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="setClassName">Nama Kelas</label>
+            <input type="text" id="setClassName" class="pixel-input" maxlength="20" required />
+          </div>
+          <div class="form-group">
+            <label for="setPeriod">Periode / Bulan</label>
+            <input type="text" id="setPeriod" class="pixel-input" maxlength="24" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="setWeeklyFee">Iuran / Minggu (Rp)</label>
+            <input type="number" id="setWeeklyFee" class="pixel-input tabular" min="1000" step="500" required />
+          </div>
+          <div class="form-group">
+            <label for="setActiveWeek">Minggu Aktif</label>
+            <select id="setActiveWeek" class="pixel-input">
+              <option value="0">Minggu 1 (M1)</option>
+              <option value="1">Minggu 2 (M2)</option>
+              <option value="2">Minggu 3 (M3)</option>
+              <option value="3">Minggu 4 (M4)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="setMerchant">Nama Merchant QRIS</label>
+            <input type="text" id="setMerchant" class="pixel-input" maxlength="40" required />
+          </div>
+          <div class="form-group">
+            <label for="setNmid">NMID QRIS</label>
+            <input type="text" id="setNmid" class="pixel-input tabular" maxlength="30" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="setQrisUpload">Unggah Gambar QRIS Sendiri (Opsional)</label>
+          <input type="file" id="setQrisUpload" class="pixel-input file-input" accept="image/png,image/jpeg,image/webp" />
+          <div class="upload-row">
+            <small class="form-help" id="qrisUploadStatus">Saat ini memakai QRIS pixel bawaan.</small>
+            <button type="button" class="btn-link" id="clearCustomQrisBtn" hidden>Pakai QRIS bawaan</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="setNewPin">Ubah PIN Bendahara (Kosongkan jika tetap)</label>
+          <input type="password" id="setNewPin" class="pixel-input tabular" inputmode="numeric" minlength="4" maxlength="8" placeholder="Minimal 4 digit" />
+        </div>
+        <p class="form-error" id="settingsError" hidden></p>
+        <div class="modal-actions modal-actions-split">
+          <button type="button" class="btn btn-danger-outline" id="resetDataBtn">Reset Data Contoh</button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn" data-close="settingsModal">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI -->
+  <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h2 id="confirmModalTitle">Konfirmasi</h2>
+        <button type="button" class="modal-close" data-close="confirmModal" aria-label="Tutup">×</button>
+      </div>
+      <p class="box-desc" id="confirmModalText"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close="confirmModal">Batal</button>
+        <button type="button" class="btn btn-danger" id="confirmModalOkBtn">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

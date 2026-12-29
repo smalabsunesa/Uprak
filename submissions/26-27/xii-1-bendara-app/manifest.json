@@ -1,0 +1,12 @@
+{
+  "id": "26-27-xii-1-pencatatan-kas-kelas",
+  "batch": "26/27",
+  "class": "XII-1",
+  "title": "Pencatatan Kas Kelas",
+  "author": "Kelompok 1",
+  "category": "Edukasi",
+  "description": "Aplikasi pencatatan kas kelas transparan dengan QRIS, ceklist validasi bendahara, daftar siswa, dan buku kas.",
+  "entryUrl": "./index.html",
+  "thumbnail": "./thumb.jpg",
+  "accentColor": "#0071E3"
+}
