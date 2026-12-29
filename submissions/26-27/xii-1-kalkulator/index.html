@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator Ilmiah — Nadya Putri Ramadhani</title>
+    <style>
+      :root {
+        --bg: #f5f5f7;
+        --surface: #ffffff;
+        --ink: #1d1d1f;
+        --muted: #6e6e73;
+        --border: rgba(0, 0, 0, 0.08);
+        --key: #f2f2f5;
+        --key-hover: #e5e5ea;
+        --key-fn: #e9edf3;
+        --accent: #0071e3;
+        --accent-hover: #0062c4;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .app {
+        width: min(860px, 100%);
+        display: grid;
+        grid-template-columns: minmax(290px, 1.25fr) minmax(220px, 0.85fr);
+        gap: 20px;
+      }
+
+      .card {
+        background: var(--surface);
+        border-radius: 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.05);
+        padding: 22px;
+      }
+
+      .top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      .app-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .mode-toggle {
+        display: inline-flex;
+        padding: 3px;
+        background: var(--bg);
+        border-radius: 9px;
+        gap: 2px;
+      }
+
+      .mode-btn {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+
+      .mode-btn.is-active {
+        background: #fff;
+        color: var(--ink);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .display {
+        background: #fafafc;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px 18px;
+        text-align: right;
+        margin-bottom: 16px;
+        min-height: 98px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+
+      .expr {
+        font-size: 14px;
+        color: var(--muted);
+        min-height: 20px;
+        word-break: break-all;
+      }
+
+      .result {
+        font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        font-variant-numeric: tabular-nums;
+        word-break: break-all;
+      }
+
+      .keys {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .key {
+        height: 48px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--key);
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 140ms ease, transform 90ms ease;
+      }
+
+      .key:hover {
+        background: var(--key-hover);
+      }
+
+      .key:active {
+        transform: scale(0.96);
+      }
+
+      .key--fn {
+        background: var(--key-fn);
+        font-size: 13px;
+        font-weight: 600;
+        color: #2c3e50;
+      }
+
+      .key--op {
+        background: rgba(0, 113, 227, 0.1);
+        color: var(--accent);
+        font-size: 18px;
+      }
+
+      .key--op:hover {
+        background: rgba(0, 113, 227, 0.18);
+      }
+
+      .key--danger {
+        color: #c9342b;
+        background: rgba(201, 52, 43, 0.08);
+      }
+
+      .key--eq {
+        background: var(--accent);
+        color: #fff;
+        font-size: 19px;
+      }
+
+      .key--eq:hover {
+        background: var(--accent-hover);
+      }
+
+      .key--wide {
+        grid-column: span 2;
+      }
+
+      .history-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      .history-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .clear-history {
+        border: 0;
+        background: transparent;
+        color: var(--accent);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .history-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 360px;
+        overflow-y: auto;
+      }
+
+      .history-item {
+        width: 100%;
+        text-align: right;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fafafc;
+        padding: 10px 12px;
+        cursor: pointer;
+        transition: border-color 140ms ease;
+      }
+
+      .history-item:hover {
+        border-color: var(--accent);
+      }
+
+      .history-item__expr {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .history-item__res {
+        display: block;
+        font-size: 16px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .history-empty {
+        margin: 0;
+        padding: 36px 12px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+
+      @media (max-width: 720px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+        body {
+          padding: 14px;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <section class="card" aria-label="Kalkulator Ilmiah">
+        <div class="top-row">
+          <h1 class="app-title">Kalkulator Ilmiah</h1>
+          <div class="mode-toggle" role="group" aria-label="Satuan sudut">
+            <button id="mode-deg" class="mode-btn is-active" type="button">DEG</button>
+            <button id="mode-rad" class="mode-btn" type="button">RAD</button>
+          </div>
+        </div>
+
+        <div class="display" aria-live="polite">
+          <div id="expr-display" class="expr"></div>
+          <div id="result-display" class="result">0</div>
+        </div>
+
+        <div class="keys">
+          <button class="key key--fn" type="button" data-insert="sin(">sin</button>
+          <button class="key key--fn" type="button" data-insert="cos(">cos</button>
+          <button class="key key--fn" type="button" data-insert="tan(">tan</button>
+          <button class="key key--fn" type="button" data-insert="(">(</button>
+          <button class="key key--fn" type="button" data-insert=")">)</button>
+
+          <button class="key key--fn" type="button" data-insert="log(">log</button>
+          <button class="key key--fn" type="button" data-insert="ln(">ln</button>
+          <button class="key key--fn" type="button" data-insert="sqrt(">√</button>
+          <button class="key key--danger" type="button" data-action="clear">AC</button>
+          <button class="key key--fn" type="button" data-action="backspace">DEL</button>
+
+          <button class="key key--fn" type="button" data-insert="^">xʸ</button>
+          <button class="key" type="button" data-insert="7">7</button>
+          <button class="key" type="button" data-insert="8">8</button>
+          <button class="key" type="button" data-insert="9">9</button>
+          <button class="key key--op" type="button" data-insert="/">÷</button>
+
+          <button class="key key--fn" type="button" data-insert="pi">π</button>
+          <button class="key" type="button" data-insert="4">4</button>
+          <button class="key" type="button" data-insert="5">5</button>
+          <button class="key" type="button" data-insert="6">6</button>
+          <button class="key key--op" type="button" data-insert="*">×</button>
+
+          <button class="key key--fn" type="button" data-insert="e">e</button>
+          <button class="key" type="button" data-insert="1">1</button>
+          <button class="key" type="button" data-insert="2">2</button>
+          <button class="key" type="button" data-insert="3">3</button>
+          <button class="key key--op" type="button" data-insert="-">−</button>
+
+          <button class="key key--wide" type="button" data-insert="0">0</button>
+          <button class="key" type="button" data-insert=".">.</button>
+          <button class="key key--eq" type="button" data-action="equals">=</button>
+          <button class="key key--op" type="button" data-insert="+">+</button>
+        </div>
+      </section>
+
+      <aside class="card" aria-label="Riwayat perhitungan">
+        <div class="history-header">
+          <h2 class="history-title">Riwayat</h2>
+          <button id="clear-history" class="clear-history" type="button">Bersihkan</button>
+        </div>
+        <p id="history-empty" class="history-empty">Belum ada perhitungan.</p>
+        <ul id="history-list" class="history-list"></ul>
+      </aside>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var expression = '';
+        var angleMode = 'DEG';
+        var history = [];
+
+        var exprDisplay = document.getElementById('expr-display');
+        var resultDisplay = document.getElementById('result-display');
+        var historyList = document.getElementById('history-list');
+        var historyEmpty = document.getElementById('history-empty');
+        var modeDegBtn = document.getElementById('mode-deg');
+        var modeRadBtn = document.getElementById('mode-rad');
+
+        function toRadians(val) {
+          return angleMode === 'DEG' ? (val * Math.PI) / 180 : val;
+        }
+
+        function tokenize(input) {
+          var tokens = [];
+          var i = 0;
+          while (i < input.length) {
+            var ch = input[i];
+            if (/\s/.test(ch)) {
+              i++;
+              continue;
+            }
+            if (/[0-9.]/.test(ch)) {
+              var numStr = '';
+              while (i < input.length && /[0-9.]/.test(input[i])) {
+                numStr += input[i++];
+              }
+              var num = Number(numStr);
+              if (!Number.isFinite(num)) throw new Error('Angka tidak valid');
+              tokens.push({ type: 'number', value: num });
+              continue;
+            }
+            if (/[a-zA-Z]/.test(ch)) {
+              var ident = '';
+              while (i < input.length && /[a-zA-Z]/.test(input[i])) {
+                ident += input[i++];
+              }
+              tokens.push({ type: 'ident', value: ident.toLowerCase() });
+              continue;
+            }
+            if ('+-*/^()'.indexOf(ch) !== -1) {
+              tokens.push({ type: 'op', value: ch });
+              i++;
+              continue;
+            }
+            throw new Error('Karakter tidak dikenali');
+          }
+          return tokens;
+        }
+
+        function evaluate(input) {
+          var tokens = tokenize(input);
+          var pos = 0;
+
+          function peek() {
+            return tokens[pos];
+          }
+          function consume() {
+            return tokens[pos++];
+          }
+
+          function parseExpr() {
+            var left = parseTerm();
+            while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+              var op = consume().value;
+              var right = parseTerm();
+              left = op === '+' ? left + right : left - right;
+            }
+            return left;
+          }
+
+          function parseTerm() {
+            var left = parsePower();
+            while (peek() && peek().type === 'op' && (peek().value === '*' || peek().value === '/')) {
+              var op = consume().value;
+              var right = parsePower();
+              if (op === '/') {
+                if (right === 0) throw new Error('Pembagian nol');
+                left = left / right;
+              } else {
+                left = left * right;
+              }
+            }
+            return left;
+          }
+
+          function parsePower() {
+            var base = parseUnary();
+            if (peek() && peek().type === 'op' && peek().value === '^') {
+              consume();
+              var exp = parsePower();
+              return Math.pow(base, exp);
+            }
+            return base;
+          }
+
+          function parseUnary() {
+            if (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+              var op = consume().value;
+              var val = parseUnary();
+              return op === '-' ? -val : val;
+            }
+            return parsePrimary();
+          }
+
+          function parsePrimary() {
+            var tok = peek();
+            if (!tok) throw new Error('Ekspresi tidak lengkap');
+
+            if (tok.type === 'number') {
+              consume();
+              return tok.value;
+            }
+            if (tok.type === 'op' && tok.value === '(') {
+              consume();
+              var inner = parseExpr();
+              if (!peek() || peek().value !== ')') throw new Error('Kurung tidak tertutup');
+              consume();
+              return inner;
+            }
+            if (tok.type === 'ident') {
+              consume();
+              if (tok.value === 'pi') return Math.PI;
+              if (tok.value === 'e') return Math.E;
+              if (!peek() || peek().value !== '(') throw new Error('Gunakan tanda kurung');
+              consume();
+              var arg = parseExpr();
+              if (!peek() || peek().value !== ')') throw new Error('Kurung tidak tertutup');
+              consume();
+              switch (tok.value) {
+                case 'sin':
+                  return Math.sin(toRadians(arg));
+                case 'cos':
+                  return Math.cos(toRadians(arg));
+                case 'tan':
+                  return Math.tan(toRadians(arg));
+                case 'log':
+                  return Math.log10(arg);
+                case 'ln':
+                  return Math.log(arg);
+                case 'sqrt':
+                  return Math.sqrt(arg);
+                default:
+                  throw new Error('Fungsi tidak dikenal');
+              }
+            }
+            throw new Error('Sintaks tidak valid');
+          }
+
+          var value = parseExpr();
+          if (pos !== tokens.length) throw new Error('Sintaks berlebih');
+          if (!Number.isFinite(value)) throw new Error('Hasil tidak terdefinisi');
+          return Math.round(value * 1e10) / 1e10;
+        }
+
+        function formatDisplay(raw) {
+          return raw.replace(/\*/g, '×').replace(/\//g, '÷').replace(/pi/g, 'π');
+        }
+
+        function renderHistory() {
+          while (historyList.firstChild) historyList.removeChild(historyList.firstChild);
+          historyEmpty.hidden = history.length > 0;
+
+          history.slice(0, 12).forEach(function (entry) {
+            var li = document.createElement('li');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'history-item';
+
+            var exprEl = document.createElement('span');
+            exprEl.className = 'history-item__expr';
+            exprEl.textContent = formatDisplay(entry.expr);
+
+            var resEl = document.createElement('span');
+            resEl.className = 'history-item__res';
+            resEl.textContent = String(entry.result);
+
+            btn.appendChild(exprEl);
+            btn.appendChild(resEl);
+            btn.addEventListener('click', function () {
+              expression = String(entry.result);
+              updateDisplay();
+            });
+            li.appendChild(btn);
+            historyList.appendChild(li);
+          });
+        }
+
+        function updateDisplay() {
+          resultDisplay.textContent = expression ? formatDisplay(expression) : '0';
+        }
+
+        function calculate() {
+          if (!expression.trim()) return;
+          try {
+            var res = evaluate(expression);
+            exprDisplay.textContent = formatDisplay(expression) + ' =';
+            history.unshift({ expr: expression, result: res });
+            expression = String(res);
+            resultDisplay.textContent = String(res);
+            renderHistory();
+          } catch (err) {
+            exprDisplay.textContent = formatDisplay(expression);
+            resultDisplay.textContent = 'Error';
+          }
+        }
+
+        document.querySelectorAll('[data-insert]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            expression += btn.getAttribute('data-insert');
+            updateDisplay();
+          });
+        });
+
+        document.querySelector('[data-action="clear"]').addEventListener('click', function () {
+          expression = '';
+          exprDisplay.textContent = '';
+          updateDisplay();
+        });
+
+        document.querySelector('[data-action="backspace"]').addEventListener('click', function () {
+          expression = expression.slice(0, -1);
+          updateDisplay();
+        });
+
+        document.querySelector('[data-action="equals"]').addEventListener('click', calculate);
+
+        document.getElementById('clear-history').addEventListener('click', function () {
+          history = [];
+          renderHistory();
+        });
+
+        modeDegBtn.addEventListener('click', function () {
+          angleMode = 'DEG';
+          modeDegBtn.classList.add('is-active');
+          modeRadBtn.classList.remove('is-active');
+        });
+
+        modeRadBtn.addEventListener('click', function () {
+          angleMode = 'RAD';
+          modeRadBtn.classList.add('is-active');
+          modeDegBtn.classList.remove('is-active');
+        });
+
+        window.addEventListener('keydown', function (event) {
+          if (/^[0-9+\-*/().^]$/.test(event.key)) {
+            expression += event.key;
+            updateDisplay();
+          } else if (event.key === 'Enter' || event.key === '=') {
+            event.preventDefault();
+            calculate();
+          } else if (event.key === 'Backspace') {
+            expression = expression.slice(0, -1);
+            updateDisplay();
+          } else if (event.key === 'Escape') {
+            expression = '';
+            exprDisplay.textContent = '';
+            updateDisplay();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Portal Showcase Web Siswa",
+  "description": "Galeri web statis minimalis untuk memamerkan dan mencoba langsung karya aplikasi web siswa lintas angkatan dan kelas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

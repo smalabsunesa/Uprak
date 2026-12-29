@@ -1,0 +1,26 @@
+[
+  {
+    "id": "26-27-xii-1-kalkulator",
+    "title": "Kalkulator Ilmiah",
+    "studentName": "Nadya Putri Ramadhani",
+    "className": "XII-1",
+    "angkatan": "26/27",
+    "category": "Utilitas",
+    "description": "Kalkulator ilmiah modern dengan fungsi trigonometri, logaritma, mode derajat atau radian, dukungan papan ketik, dan riwayat perhitungan.",
+    "coverUrl": "./src/assets/images/cover_kalkulator_ilmiah_1798517509208.jpg",
+    "entryUrl": "./submissions/26-27/xii-1-kalkulator/index.html",
+    "accentColor": "#0071e3"
+  },
+  {
+    "id": "26-27-xii-2-kuis-sejarah",
+    "title": "Kuis Sejarah Nusantara",
+    "studentName": "Raka Pratama Wijaya",
+    "className": "XII-2",
+    "angkatan": "26/27",
+    "category": "Game",
+    "description": "Gim kuis interaktif berisi delapan pertanyaan sejarah Indonesia lengkap dengan penghitung waktu, penjelasan ringkas, dan rekap skor akhir.",
+    "coverUrl": "./src/assets/images/cover_kuis_sejarah_1798517510007.jpg",
+    "entryUrl": "./submissions/26-27/xii-2-kuis-sejarah/index.html",
+    "accentColor": "#9a5b32"
+  }
+]

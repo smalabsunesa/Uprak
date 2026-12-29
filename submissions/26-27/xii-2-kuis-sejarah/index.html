@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kuis Sejarah Nusantara — Raka Pratama Wijaya</title>
+    <style>
+      :root {
+        --bg: #f6f3ef;
+        --surface: #ffffff;
+        --ink: #1d1d1f;
+        --muted: #665e56;
+        --border: rgba(0, 0, 0, 0.08);
+        --accent: #9a5b32;
+        --accent-hover: #7f4926;
+        --ok: #1f7a4c;
+        --ok-soft: rgba(31, 122, 76, 0.1);
+        --bad: #b9382c;
+        --bad-soft: rgba(185, 56, 44, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .card {
+        width: min(640px, 100%);
+        background: var(--surface);
+        border-radius: 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), 0 14px 36px rgba(0, 0, 0, 0.06);
+        padding: 32px;
+      }
+
+      .kicker {
+        margin: 0 0 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+
+      .lead {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 15.5px;
+        line-height: 1.55;
+      }
+
+      .meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 10px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .progress-track {
+        height: 6px;
+        background: rgba(0, 0, 0, 0.07);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-bottom: 24px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        transition: width 240ms ease;
+      }
+
+      .question {
+        margin: 0 0 18px;
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.35;
+        letter-spacing: -0.015em;
+      }
+
+      .options {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .option {
+        width: 100%;
+        text-align: left;
+        padding: 13px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: #faf9f7;
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color 140ms ease, background-color 140ms ease;
+      }
+
+      .option:hover:not(:disabled) {
+        border-color: var(--accent);
+        background: #f5efe8;
+      }
+
+      .option.is-correct {
+        border-color: var(--ok);
+        background: var(--ok-soft);
+        color: var(--ok);
+      }
+
+      .option.is-wrong {
+        border-color: var(--bad);
+        background: var(--bad-soft);
+        color: var(--bad);
+      }
+
+      .explanation {
+        margin: 0 0 20px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #f7f4f0;
+        color: #3d3731;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .btn {
+        border: 0;
+        border-radius: 999px;
+        padding: 11px 22px;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: #fff;
+        background: var(--accent);
+        cursor: pointer;
+        transition: background-color 140ms ease;
+      }
+
+      .btn:hover {
+        background: var(--accent-hover);
+      }
+
+      .score-box {
+        padding: 20px;
+        border-radius: 14px;
+        background: #f7f4f0;
+        margin: 20px 0 24px;
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .score-metric strong {
+        display: block;
+        font-size: 28px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .score-metric span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <section id="screen-start">
+        <p class="kicker">Permainan Edukasi · Kelas XII-2</p>
+        <h1>Kuis Sejarah Nusantara</h1>
+        <p class="lead">
+          Uji wawasan Anda tentang kerajaan klasik, pergerakan nasional, hingga Proklamasi Kemerdekaan Indonesia melalui delapan pertanyaan pilihan ganda.
+        </p>
+        <button id="start-btn" type="button" class="btn">Mulai Kuis</button>
+      </section>
+
+      <section id="screen-quiz" hidden>
+        <div class="meta-row">
+          <span id="q-progress">Pertanyaan 1 / 8</span>
+          <span id="q-timer">00:00</span>
+          <span id="q-score">Skor: 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <h2 id="q-text" class="question"></h2>
+        <div id="q-options" class="options"></div>
+        <p id="q-explanation" class="explanation" hidden></p>
+        <div class="actions">
+          <button id="next-btn" type="button" class="btn" hidden>Lanjut →</button>
+        </div>
+      </section>
+
+      <section id="screen-result" hidden>
+        <p class="kicker">Hasil Akhir</p>
+        <h1 id="result-title">Selesai</h1>
+        <p id="result-desc" class="lead"></p>
+        <div class="score-box">
+          <div class="score-metric">
+            <strong id="final-score">0</strong>
+            <span>Jawaban benar</span>
+          </div>
+          <div class="score-metric">
+            <strong id="final-percent">0%</strong>
+            <span>Akurasi</span>
+          </div>
+          <div class="score-metric">
+            <strong id="final-streak">0</strong>
+            <span>Beruntun terbaik</span>
+          </div>
+          <div class="score-metric">
+            <strong id="final-time">00:00</strong>
+            <span>Waktu selesai</span>
+          </div>
+        </div>
+        <button id="restart-btn" type="button" class="btn">Main Lagi</button>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var QUESTIONS = [
+          {
+            q: 'Kerajaan maritim Hindu-Buddha terbesar yang berpusat di Sumatera Selatan adalah...',
+            options: ['Majapahit', 'Sriwijaya', 'Tarumanagara', 'Singhasari'],
+            answer: 1,
+            note: 'Kerajaan Sriwijaya menguasai jalur perdagangan Selat Malaka sejak abad ke-7 dan menjadi pusat pembelajaran agama Buddha.',
+          },
+          {
+            q: 'Sumpah Palapa diucapkan oleh mahapatih terkenal Majapahit bernama...',
+            options: ['Gajah Mada', 'Hayam Wuruk', 'Raden Wijaya', 'Ken Arok'],
+            answer: 0,
+            note: 'Mahapatih Gajah Mada mengucapkan Sumpah Palapa pada masa pemerintahan Ratu Tribhuwana Tunggadewi.',
+          },
+          {
+            q: 'Organisasi pergerakan nasional modern pertama yang berdiri pada 20 Mei 1908 adalah...',
+            options: ['Sarekat Islam', 'Indische Partij', 'Budi Utomo', 'Perhimpunan Indonesia'],
+            answer: 2,
+            note: 'Budi Utomo didirikan oleh para pelajar STOVIA dan diperingati setiap tahun sebagai Hari Kebangkitan Nasional.',
+          },
+          {
+            q: 'Peristiwa Sumpah Pemuda diikrarkan dalam Kongres Pemuda II di kota...',
+            options: ['Bandung', 'Yogyakarta', 'Surabaya', 'Batavia (Jakarta)'],
+            answer: 3,
+            note: 'Kongres Pemuda II berlangsung pada 27–28 Oktober 1928 di Batavia.',
+          },
+          {
+            q: 'Siapakah yang mengetik naskah Proklamasi Kemerdekaan Indonesia?',
+            options: ['Sayuti Melik', 'B.M. Diah', 'Ahmad Soebardjo', 'Wikana'],
+            answer: 0,
+            note: 'Sayuti Melik mengetik naskah proklamasi dari tulisan tangan Soekarno dengan beberapa penyesuaian ejaan.',
+          },
+          {
+            q: 'Konferensi Asia-Afrika tahun 1955 diselenggarakan di gedung...',
+            options: ['Istana Negara', 'Gedung Merdeka', 'Gedung Joang 45', 'Gedung Sate'],
+            answer: 1,
+            note: 'Gedung Merdeka di Bandung menjadi saksi lahirnya Dasasila Bandung pada April 1955.',
+          },
+          {
+            q: 'Candi Borobudur dibangun pada masa Dinasti...',
+            options: ['Sanjaya', 'Isyana', 'Syailendra', 'Rajasa'],
+            answer: 2,
+            note: 'Candi Buddha terbesar di dunia ini dibangun sekitar abad ke-8–9 oleh Dinasti Syailendra.',
+          },
+          {
+            q: 'Bendera Merah Putih yang dikibarkan saat Proklamasi 17 Agustus 1945 dijahit oleh...',
+            options: ['R.A. Kartini', 'Fatmawati', 'Dewi Sartika', 'Cut Nyak Dien'],
+            answer: 1,
+            note: 'Ibu Fatmawati menjahit Sang Saka Merah Putih pada tahun 1944 menjelang kemerdekaan.',
+          },
+        ];
+
+        var index = 0;
+        var score = 0;
+        var streak = 0;
+        var bestStreak = 0;
+        var elapsedSeconds = 0;
+        var timerId = null;
+
+        var screenStart = document.getElementById('screen-start');
+        var screenQuiz = document.getElementById('screen-quiz');
+        var screenResult = document.getElementById('screen-result');
+        var qProgress = document.getElementById('q-progress');
+        var qTimer = document.getElementById('q-timer');
+        var qScore = document.getElementById('q-score');
+        var progressFill = document.getElementById('progress-fill');
+        var qText = document.getElementById('q-text');
+        var qOptions = document.getElementById('q-options');
+        var qExplanation = document.getElementById('q-explanation');
+        var nextBtn = document.getElementById('next-btn');
+
+        function formatTime(totalSec) {
+          var mins = Math.floor(totalSec / 60);
+          var secs = totalSec % 60;
+          return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+        }
+
+        function stopTimer() {
+          if (timerId !== null) {
+            clearInterval(timerId);
+            timerId = null;
+          }
+        }
+
+        function startTimer() {
+          stopTimer();
+          elapsedSeconds = 0;
+          qTimer.textContent = '00:00';
+          timerId = setInterval(function () {
+            elapsedSeconds++;
+            qTimer.textContent = formatTime(elapsedSeconds);
+          }, 1000);
+        }
+
+        function showScreen(active) {
+          screenStart.hidden = active !== 'start';
+          screenQuiz.hidden = active !== 'quiz';
+          screenResult.hidden = active !== 'result';
+        }
+
+        function startQuiz() {
+          index = 0;
+          score = 0;
+          streak = 0;
+          bestStreak = 0;
+          showScreen('quiz');
+          startTimer();
+          renderQuestion();
+        }
+
+        function renderQuestion() {
+          var item = QUESTIONS[index];
+          qProgress.textContent = 'Pertanyaan ' + (index + 1) + ' / ' + QUESTIONS.length;
+          qScore.textContent = 'Skor: ' + score;
+          progressFill.style.width = ((index + 1) / QUESTIONS.length) * 100 + '%';
+          qText.textContent = item.q;
+          qExplanation.hidden = true;
+          nextBtn.hidden = true;
+          nextBtn.textContent = index === QUESTIONS.length - 1 ? 'Lihat Hasil →' : 'Lanjut →';
+
+          while (qOptions.firstChild) qOptions.removeChild(qOptions.firstChild);
+
+          item.options.forEach(function (label, optIdx) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option';
+            btn.textContent = label;
+            btn.addEventListener('click', function () {
+              handleAnswer(optIdx);
+            });
+            qOptions.appendChild(btn);
+          });
+        }
+
+        function handleAnswer(selected) {
+          var item = QUESTIONS[index];
+          var buttons = qOptions.querySelectorAll('.option');
+          buttons.forEach(function (btn, idx) {
+            btn.disabled = true;
+            if (idx === item.answer) {
+              btn.classList.add('is-correct');
+            } else if (idx === selected) {
+              btn.classList.add('is-wrong');
+            }
+          });
+
+          if (selected === item.answer) {
+            score++;
+            streak++;
+            if (streak > bestStreak) bestStreak = streak;
+          } else {
+            streak = 0;
+          }
+
+          qScore.textContent = 'Skor: ' + score;
+          qExplanation.textContent = item.note;
+          qExplanation.hidden = false;
+          nextBtn.hidden = false;
+        }
+
+        function finishQuiz() {
+          stopTimer();
+          var percent = Math.round((score / QUESTIONS.length) * 100);
+          document.getElementById('final-score').textContent = score + ' / ' + QUESTIONS.length;
+          document.getElementById('final-percent').textContent = percent + '%';
+          document.getElementById('final-streak').textContent = String(bestStreak);
+          document.getElementById('final-time').textContent = formatTime(elapsedSeconds);
+
+          var title = 'Terus Berlatih';
+          var desc = 'Anda telah menyelesaikan seluruh pertanyaan. Coba ulangi untuk meningkatkan akurasi.';
+          if (percent >= 88) {
+            title = 'Luar Biasa';
+            desc = 'Pemahaman Anda tentang sejarah Nusantara sangat baik.';
+          } else if (percent >= 63) {
+            title = 'Kerja Bagus';
+            desc = 'Sebagian besar peristiwa penting sejarah Indonesia berhasil Anda jawab dengan tepat.';
+          }
+          document.getElementById('result-title').textContent = title;
+          document.getElementById('result-desc').textContent = desc;
+          showScreen('result');
+        }
+
+        document.getElementById('start-btn').addEventListener('click', startQuiz);
+        document.getElementById('restart-btn').addEventListener('click', startQuiz);
+        nextBtn.addEventListener('click', function () {
+          if (index < QUESTIONS.length - 1) {
+            index++;
+            renderQuestion();
+          } else {
+            finishQuiz();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

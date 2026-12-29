@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Showcase Web Siswa</title>
+    <meta
+      name="description"
+      content="Galeri web statis minimalis untuk memamerkan dan mencoba langsung karya aplikasi web siswa lintas angkatan dan kelas."
+    />
+    <meta property="og:title" content="Portal Showcase Web Siswa" />
+    <meta
+      property="og:description"
+      content="Galeri web statis minimalis untuk memamerkan dan mencoba langsung karya aplikasi web siswa lintas angkatan dan kelas."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="./index.html" class="site-brand">Portal Showcase</a>
+        <nav class="site-nav" aria-label="Navigasi utama">
+          <a href="#etalase" class="site-nav__link">Etalase</a>
+          <a href="#tentang" class="site-nav__link">Tentang</a>
+          <a href="#panduan" class="site-nav__link">Panduan</a>
+        </nav>
+        <a href="#etalase" class="site-header__cta">Jelajahi Karya</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <p class="hero__eyebrow">Galeri Karya Digital Sekolah</p>
+          <h1 id="hero-title" class="hero__title">Portal Showcase Web Siswa</h1>
+          <p class="hero__subtitle">
+            Kumpulan aplikasi web interaktif buatan siswa kelas XII yang siap dijalankan langsung di browser tanpa instalasi tambahan.
+          </p>
+          <div class="hero__stats" aria-label="Ringkasan katalog">
+            <div class="stat-item">
+              <span id="stat-projects" class="stat-item__value">0</span>
+              <span class="stat-item__label">Karya terkurasi</span>
+            </div>
+            <div class="stat-item">
+              <span id="stat-cohorts" class="stat-item__value">0</span>
+              <span class="stat-item__label">Angkatan</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-item__value">XII-1 – XII-10</span>
+              <span class="stat-item__label">Cakupan kelas</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="etalase" class="catalog-section" aria-label="Daftar proyek siswa">
+        <div class="container">
+          <form id="filter-form" class="toolbar" role="search" aria-label="Pencarian dan filter proyek">
+            <div class="search-field">
+              <label for="search-input" class="sr-only">Cari proyek, nama siswa, atau deskripsi</label>
+              <svg
+                class="search-field__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                class="search-field__input"
+                placeholder="Cari judul, nama siswa, atau deskripsi..."
+                autocomplete="off"
+              />
+              <button
+                id="clear-search-btn"
+                type="button"
+                class="search-field__clear"
+                aria-label="Hapus pencarian"
+                hidden
+              >
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="select-field">
+              <label for="filter-angkatan" class="sr-only">Filter Angkatan</label>
+              <select id="filter-angkatan" class="select-field__control">
+                <option value="">Semua Angkatan</option>
+              </select>
+              <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <div class="select-field">
+              <label for="filter-kelas" class="sr-only">Filter Kelas</label>
+              <select id="filter-kelas" class="select-field__control">
+                <option value="">Semua Kelas</option>
+              </select>
+              <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <div class="select-field">
+              <label for="filter-kategori" class="sr-only">Filter Kategori</label>
+              <select id="filter-kategori" class="select-field__control">
+                <option value="">Semua Kategori</option>
+              </select>
+              <svg class="select-field__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </form>
+
+          <div class="results-bar">
+            <p id="results-count" class="results-bar__count" aria-live="polite">Memuat daftar proyek...</p>
+            <button id="reset-filters-btn" type="button" class="results-bar__reset" hidden>Reset Filter</button>
+          </div>
+
+          <div id="project-grid" class="project-grid" data-testid="project-grid"></div>
+
+          <div id="empty-state" class="state-panel" hidden>
+            <h2 class="state-panel__title">Tidak ada proyek yang cocok</h2>
+            <p class="state-panel__desc">
+              Coba ubah kata kunci pencarian atau pilih kombinasi angkatan, kelas, dan kategori yang berbeda.
+            </p>
+            <button id="empty-reset-btn" type="button" class="btn btn--primary">Reset Filter</button>
+          </div>
+
+          <div id="error-state" class="state-panel" hidden>
+            <h2 class="state-panel__title">Katalog gagal dimuat</h2>
+            <p class="state-panel__desc">
+              Pastikan file data katalog tersedia di jalur yang benar dan halaman dibuka melalui server web statis.
+            </p>
+            <button id="retry-load-btn" type="button" class="btn btn--secondary">Muat Ulang</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tentang" class="info-section" aria-labelledby="tentang-title">
+        <div class="container info-grid">
+          <div>
+            <h2 id="tentang-title" class="info-section__title">Dibangun sebagai ruang apresiasi karya web siswa.</h2>
+          </div>
+          <div>
+            <p class="info-section__lead">
+              Setiap aplikasi di etalase ini merupakan proyek statis murni berbasis HTML5, CSS3, dan Vanilla JavaScript. Pengunjung dapat menjelajahi karya berdasarkan angkatan, kelas XII-1 hingga XII-10, maupun kategori, lalu mencobanya langsung di jendela pratinjau penuh atau di tab baru.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="panduan" class="info-section" aria-labelledby="panduan-title">
+        <div class="container">
+          <h2 id="panduan-title" class="info-section__title">Cara menambahkan karya baru</h2>
+          <div class="guide-list">
+            <article class="guide-step">
+              <p class="guide-step__num">01</p>
+              <h3 class="guide-step__title">Simpan berkas proyek</h3>
+              <p class="guide-step__desc">
+                Letakkan hasil karya siswa di dalam folder <code>./submissions/angkatan/nama-proyek/</code> dengan berkas utama <code>index.html</code>.
+              </p>
+            </article>
+            <article class="guide-step">
+              <p class="guide-step__num">02</p>
+              <h3 class="guide-step__title">Daftarkan di katalog</h3>
+              <p class="guide-step__desc">
+                Tambahkan entri baru pada <code>./data/projects.json</code> lengkap dengan <code>id</code>, judul, siswa, angkatan, kelas, kategori, dan <code>entryUrl</code>.
+              </p>
+            </article>
+            <article class="guide-step">
+              <p class="guide-step__num">03</p>
+              <h3 class="guide-step__title">Otomatis terindeks</h3>
+              <p class="guide-step__desc">
+                Filter angkatan, kategori, dan sampul cadangan berbasis <code>accentColor</code> langsung menyesuaikan tanpa perlu proses build ulang.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p class="site-footer__brand">Portal Showcase Web Siswa</p>
+        <div class="site-footer__links">
+          <a href="#etalase">Etalase</a>
+          <a href="#tentang">Tentang</a>
+          <a href="#panduan">Panduan</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./src/showcase-logic.js" defer></script>
+    <script src="./src/app.js" defer></script>
+  </body>
+</html>
