@@ -2,11 +2,10 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/Uprak/',
     plugins: [
       react(),
       tailwindcss(),
@@ -39,8 +38,8 @@ export default defineConfig(() => {
             const srcPath = path.resolve(rootDir, rel);
             const destPath = path.resolve(distDir, rel);
             if (fs.existsSync(srcPath)) {
-              fs.mkdirSync(path.dirname(destPath), {recursive: true});
-              fs.cpSync(srcPath, destPath, {recursive: true, force: true});
+              fs.mkdirSync(path.dirname(destPath), { recursive: true });
+              fs.cpSync(srcPath, destPath, { recursive: true, force: true });
             }
           }
         },
