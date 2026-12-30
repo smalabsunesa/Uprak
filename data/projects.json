@@ -22,5 +22,17 @@
     "coverUrl": "./src/assets/images/cover_kuis_sejarah_1798517510007.jpg",
     "entryUrl": "./submissions/26-27/xii-2-kuis-sejarah/index.html",
     "accentColor": "#9a5b32"
+  },
+  {
+    "id": "26-27-xii-1-bendara-app",
+    "title": "Pencatatan Kas Kelas — XII-1",
+    "studentName": "Siswa XII-1",
+    "className": "XII-1",
+    "angkatan": "26/27",
+    "category": "Utilitas",
+    "description": "Aplikasi pencatatan kas kelas XII-1 transparan dengan QRIS kelas, ceklist validasi bendahara, daftar siswa, dan buku kas pemasukan serta pengeluaran.",
+    "coverUrl": "",
+    "entryUrl": "./submissions/26-27/xii-1-bendara-app/index.html",
+    "accentColor": "#0071e3"
   }
 ]
