@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul Pengerjaan — Portal Showcase Web Siswa</title>
+  <meta name="description"
+    content="Panduan dan materi bantuan pengerjaan proyek web siswa lengkap dengan ilustrasi GIF per bab." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .docs-shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2.5rem;
+      padding: 2.5rem 0 4rem;
+      align-items: start;
+    }
+
+    .docs-sidebar {
+      position: sticky;
+      top: 5.5rem;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+
+    .docs-sidebar__title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin: 0 0 0.85rem;
+    }
+
+    .docs-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .docs-nav__link {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #334155;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .docs-nav__link:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .docs-nav__link.is-active {
+      background: #eff6ff;
+      color: #0071e3;
+      font-weight: 600;
+    }
+
+    .docs-content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .docs-hero {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      padding: 2rem;
+    }
+
+    .docs-hero__eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0071e3;
+      margin-bottom: 0.5rem;
+    }
+
+    .docs-hero__title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      color: #0f172a;
+    }
+
+    .docs-hero__desc {
+      margin: 0;
+      color: #475569;
+      line-height: 1.65;
+    }
+
+    .docs-chapter {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      padding: 2rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .docs-chapter__badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #0071e3;
+      background: #eff6ff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .docs-chapter__title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.35rem;
+      margin: 0 0 0.85rem;
+      color: #0f172a;
+    }
+
+    .docs-chapter p,
+    .docs-chapter li {
+      color: #334155;
+      line-height: 1.7;
+    }
+
+    .docs-chapter ul,
+    .docs-chapter ol {
+      padding-left: 1.25rem;
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    .docs-gif {
+      margin: 1.25rem 0 0;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+
+    .docs-gif img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      background: #f8fafc;
+    }
+
+    .docs-gif figcaption {
+      padding: 0.7rem 1rem;
+      font-size: 0.85rem;
+      color: #64748b;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      background: #ffffff;
+    }
+
+    .docs-code {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.9rem 1.1rem;
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      overflow-x: auto;
+      margin: 0.9rem 0;
+    }
+
+    @media (max-width: 860px) {
+      .docs-shell {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .docs-sidebar {
+        position: static;
+      }
+
+      .docs-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="../index.html" class="site-brand">Portal Showcase</a>
+      <nav class="site-nav" aria-label="Navigasi modul">
+        <a href="../index.html" class="site-nav__link">Etalase</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="docs-shell">
+      <aside class="docs-sidebar" aria-label="Daftar Bab">
+        <h2 class="docs-sidebar__title">Daftar Bab</h2>
+        <nav class="docs-nav">
+          <a href="#bab-1" class="docs-nav__link is-active">Bab 1. Persiapan Folder</a>
+          <a href="#bab-2" class="docs-nav__link">Bab 2. Struktur File Wajib</a>
+          <a href="#bab-3" class="docs-nav__link">Bab 3. Thumbnail &amp; Aset</a>
+          <a href="#bab-4" class="docs-nav__link">Bab 4. Uji Coba Lokal</a>
+          <a href="#bab-5" class="docs-nav__link">Bab 5. Pengumpulan Proyek</a>
+        </nav>
+      </aside>
+
+      <div class="docs-content">
+        <section class="docs-hero">
+          <span class="docs-hero__eyebrow">Modul Pengerjaan</span>
+          <h1 class="docs-hero__title">Panduan Pengerjaan &amp; Pengumpulan Proyek Web</h1>
+          <p class="docs-hero__desc">
+            Halaman ini berisi materi penjelasan langkah demi langkah untuk mengerjakan hingga mengumpulkan proyek
+            aplikasi web. Beberapa bab dilengkapi animasi GIF ringan agar alur pengerjaan lebih mudah dipahami.
+          </p>
+        </section>
+
+        <article id="bab-1" class="docs-chapter">
+          <span class="docs-chapter__badge">Bab 1</span>
+          <h2 class="docs-chapter__title">Persiapan Folder Proyek</h2>
+          <p>
+            Buat folder proyek sesuai format angkatan, kelas, dan nama proyek Anda di dalam direktori
+            <code>submissions/</code>. Pastikan penamaan menggunakan huruf kecil dan tanda hubung (<code>-</code>)
+            tanpa spasi.
+          </p>
+          <pre class="docs-code">submissions/26-27/xii-1-nama-proyek/</pre>
+          <figure class="docs-gif">
+            <img src="./assets/bab-1.gif" alt="Animasi pembuatan folder proyek" loading="lazy" />
+            <figcaption>Gambar 1.1 — Contoh pembuatan struktur folder proyek di VS Code.</figcaption>
+          </figure>
+        </article>
+
+        <article id="bab-2" class="docs-chapter">
+          <span class="docs-chapter__badge">Bab 2</span>
+          <h2 class="docs-chapter__title">Struktur File Wajib</h2>
+          <p>
+            Di dalam folder proyek Anda, pastikan file utama bernama <code>index.html</code> tersedia di root folder
+            proyek tersebut agar dapat langsung dijalankan oleh portal showcase.
+          </p>
+          <ul>
+            <li><code>index.html</code> — halaman utama aplikasi web.</li>
+            <li><code>style.css</code> — file styling (opsional jika inline).</li>
+            <li><code>app.js</code> atau <code>script.js</code> — logika interaktif aplikasi.</li>
+          </ul>
+          <figure class="docs-gif">
+            <img src="./assets/bab-2.gif" alt="Animasi pengecekan struktur file wajib" loading="lazy" />
+            <figcaption>Gambar 2.1 — Susunan file standar agar aplikasi berjalan lancar di portal.</figcaption>
+          </figure>
+        </article>
+
+        <article id="bab-3" class="docs-chapter">
+          <span class="docs-chapter__badge">Bab 3</span>
+          <h2 class="docs-chapter__title">Thumbnail &amp; Pengaturan Aset</h2>
+          <p>
+            Siapkan gambar sampul (thumbnail) dengan rasio lanskap (misalnya 16:9) dalam format <code>.webp</code> atau
+            <code>.jpg</code> agar ukuran file tetap ringan saat dimuat di halaman etalase.
+          </p>
+          <ol>
+            <li>Simpan gambar sampul dengan nama <code>thumb.webp</code> di folder proyek Anda.</li>
+            <li>Gunakan path relatif (contoh: <code>./style.css</code>) untuk seluruh aset di dalam proyek.</li>
+          </ol>
+        </article>
+
+        <article id="bab-4" class="docs-chapter">
+          <span class="docs-chapter__badge">Bab 4</span>
+          <h2 class="docs-chapter__title">Uji Coba Lokal</h2>
+          <p>
+            Sebelum mengumpulkan proyek, uji aplikasi Anda di browser untuk memastikan tidak ada error di Console dan
+            tampilan tetap rapi pada ukuran layar desktop maupun ponsel.
+          </p>
+          <figure class="docs-gif">
+            <img src="./assets/bab-4.gif" alt="Animasi uji coba responsif di browser" loading="lazy" />
+            <figcaption>Gambar 4.1 — Pengujian tampilan desktop dan mobile melalui DevTools.</figcaption>
+          </figure>
+        </article>
+
+        <article id="bab-5" class="docs-chapter">
+          <span class="docs-chapter__badge">Bab 5</span>
+          <h2 class="docs-chapter__title">Pengumpulan Proyek</h2>
+          <p>
+            Setelah seluruh file siap dan diuji, kumpulkan folder proyek Anda sesuai instruksi guru/pembimbing untuk
+            didaftarkan ke dalam katalog <code>data/projects.json</code>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const navLinks = Array.from(document.querySelectorAll('.docs-nav__link'));
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    const setActive = (id) => {
+      navLinks.forEach((link) => {
+        link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+            break;
+          }
+        }
+      },
+      { rootMargin: '-25% 0px -60% 0px' }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
+</body>
+
+</html>

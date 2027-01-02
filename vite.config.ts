@@ -29,6 +29,7 @@ export default defineConfig(() => {
             'style.css',
             'data',
             'submissions',
+            'modul-pengerjaan',
             'src/assets',
             'src/showcase-logic.js',
             'src/app.js',
