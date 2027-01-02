@@ -2,7 +2,12 @@
   {
     "id": "26-27-xii-1-kalkulator",
     "title": "Kalkulator Ilmiah",
-    "studentName": "Nadya Putri Ramadhani",
+    "studentName": "Kelompok 1",
+    "members": [
+      "Nadya Putri Ramadhani",
+      "Anggota 2",
+      "Anggota 3"
+    ],
     "className": "XII-1",
     "angkatan": "26/27",
     "category": "Utilitas",
@@ -14,7 +19,12 @@
   {
     "id": "26-27-xii-2-kuis-sejarah",
     "title": "Kuis Sejarah Nusantara",
-    "studentName": "Raka Pratama Wijaya",
+    "studentName": "Kelompok 2",
+    "members": [
+      "Raka Pratama Wijaya",
+      "Anggota 2",
+      "Anggota 3"
+    ],
     "className": "XII-2",
     "angkatan": "26/27",
     "category": "Game",
@@ -26,12 +36,17 @@
   {
     "id": "26-27-xii-1-bendara-app",
     "title": "Pencatatan Kas Kelas — XII-1",
-    "studentName": "Siswa XII-1",
+    "studentName": "Kelompok 3",
+    "members": [
+      "Anggota 1",
+      "Anggota 2",
+      "Anggota 3"
+    ],
     "className": "XII-1",
     "angkatan": "26/27",
     "category": "Utilitas",
     "description": "Aplikasi pencatatan kas kelas XII-1 transparan dengan QRIS kelas, ceklist validasi bendahara, daftar siswa, dan buku kas pemasukan serta pengeluaran.",
-    "coverUrl": "",
+    "coverUrl": "./submissions/26-27/xii-1-bendara-app/thumb.webp",
     "entryUrl": "./submissions/26-27/xii-1-bendara-app/index.html",
     "accentColor": "#0071e3"
   }
